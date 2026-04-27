@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Food - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <!-- Chart.js for beautiful graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-icon">🍔</div>
+                <h2>Super Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showAdminSection('dashboardSection', this)">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminSection('restaurantsSection', this)">
+                    <span class="icon">🏪</span> Restoranlar
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminSection('ordersSection', this)">
+                    <span class="icon">🛵</span> Siparişler
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminSection('usersSection', this)">
+                    <span class="icon">👥</span> Kullanıcılar
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminSection('financeSection', this)">
+                    <span class="icon">💰</span> Finans & Komisyon
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">M</div>
+                    <div class="details">
+                        <span class="name">Mecid</span>
+                        <span class="role">Platform Sahibi</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Çıkış Yap</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- DASHBOARD BÖLÜMÜ -->
+            <div id="dashboardSection" class="content-section">
+                <header class="topbar">
+                    <h1>Dashboard Genel Bakış</h1>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Restoran veya sipariş ara...">
+                    </div>
+                </header>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon income">💸</div>
+                        <div class="stat-info">
+                            <h3>Toplam Ciro</h3>
+                            <p class="value">₺124,500</p>
+                            <span class="trend up">↑ +12% bu hafta</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon orders">📦</div>
+                        <div class="stat-info">
+                            <h3>Bugünkü Siparişler</h3>
+                            <p class="value">1,245</p>
+                            <span class="trend up">↑ +5% düne göre</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon shops">🏪</div>
+                        <div class="stat-info">
+                            <h3>Aktif Restoran</h3>
+                            <p class="value" id="activeRestaurantCount">0</p>
+                            <span class="trend">Sabit</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon pending">⏳</div>
+                        <div class="stat-info">
+                            <h3>Bekleyen İptaller</h3>
+                            <p class="value">12</p>
+                            <span class="trend down">İşlem gerekli</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Tables Row -->
+                <div class="content-row">
+                    <!-- Sales Chart -->
+                    <div class="chart-container glass-panel">
+                        <h3>Haftalık Sipariş Grafiği</h3>
+                        <div style="height: 300px; width: 100%;">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders Table -->
+                    <div class="table-container glass-panel">
+                        <div class="table-header">
+                            <h3>Canlı Sipariş Akışı</h3>
+                            <button class="btn-primary-small" onclick="showAdminSection('ordersSection', document.querySelectorAll('.nav-item')[2])">Tümünü Gör</button>
+                        </div>
+                        <table class="ant-table">
+                            <thead>
+                                <tr>
+                                    <th>Sipariş ID</th>
+                                    <th>Restoran</th>
+                                    <th>Tutar</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- JS ile doldurulacak -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESTORANLAR BÖLÜMÜ -->
+            <div id="restaurantsSection" class="content-section" style="display: none;">
+                <header class="topbar">
+                    <h1>Restoran Yönetimi</h1>
+                </header>
+                <div class="table-container glass-panel">
+                    <div class="table-header">
+                        <h2>Tüm Restoranlar</h2>
+                        <button class="btn-primary-small" style="font-size: 14px; padding: 10px;" onclick="addRestaurant()">+ Yeni Restoran Ekle</button>
+                    </div>
+                    <table class="ant-table">
+                        <thead>
+                            <tr>
+                                <th>Logo</th>
+                                <th>Restoran Adı</th>
+                                <th>Kategori</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminRestaurantsBody">
+                            <!-- JS ile doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SİPARİŞLER BÖLÜMÜ -->
+            <div id="ordersSection" class="content-section" style="display: none;">
+                <header class="topbar">
+                    <h1>Tüm Siparişler</h1>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Sipariş ID ara...">
+                    </div>
+                </header>
+                <div class="table-container glass-panel">
+                    <table class="ant-table">
+                        <thead>
+                            <tr>
+                                <th>Sipariş ID</th>
+                                <th>Müşteri</th>
+                                <th>Restoran</th>
+                                <th>Tutar</th>
+                                <th>Tarih/Saat</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allOrdersBody">
+                            <!-- JS ile doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- KULLANICILAR BÖLÜMÜ -->
+            <div id="usersSection" class="content-section" style="display: none;">
+                <header class="topbar">
+                    <h1>Kullanıcı Yönetimi</h1>
+                    <div class="search-bar">
+                        <input type="text" placeholder="İsim veya E-posta ara...">
+                    </div>
+                </header>
+                <div class="table-container glass-panel">
+                    <table class="ant-table">
+                        <thead>
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>E-posta</th>
+                                <th>Kayıt Tarihi</th>
+                                <th>Sipariş Sayısı</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- JS ile doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FİNANS BÖLÜMÜ -->
+            <div id="financeSection" class="content-section" style="display: none;">
+                <header class="topbar">
+                    <h1>Finans & Komisyon</h1>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon income">💰</div>
+                        <div class="stat-info">
+                            <h3>Toplam Komisyon (Aylık)</h3>
+                            <p class="value">₺18,675</p>
+                            <span class="trend up">%15 komisyon bazlı</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon shops">💳</div>
+                        <div class="stat-info">
+                            <h3>Ödenecek Hak Edişler</h3>
+                            <p class="value">₺105,825</p>
+                            <span class="trend down">Restoranlara ödenecek</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container glass-panel" style="margin-top: 20px;">
+                    <div class="table-header">
+                        <h2>Restoran Hak Ediş Tablosu</h2>
+                        <button class="btn-primary-small" style="font-size: 14px; padding: 10px;" onclick="customAlert('Tüm hak ediş ödemeleri bankaya talimat olarak geçildi!')">Tümünü Öde</button>
+                    </div>
+                    <table class="ant-table">
+                        <thead>
+                            <tr>
+                                <th>Restoran</th>
+                                <th>Toplam Satış</th>
+                                <th>Komisyon (%15)</th>
+                                <th>Net Ödenecek</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTableBody">
+                            <!-- JS ile doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

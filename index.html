@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Food - Ana Sayfa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🍔</span>
+            <span class="logo-text">Antigravity Food</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="login.html" class="btn-login">Giriş Yap / Admin</a>
+            <a href="register.html" class="btn-register">Kayıt Ol</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero">
+        <div class="hero-content glass-panel">
+            <h1>Acıktın mı?</h1>
+            <p>Binlerce restoran, on binlerce lezzet... Hemen sipariş ver, kapına gelsin!</p>
+            <div class="search-box">
+                <input type="text" placeholder="Restoran veya yemek ara...">
+                <button class="btn-search">Ara</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Restaurants Section -->
+    <section class="restaurants-section">
+        <h2 class="section-title">Popüler Restoranlar</h2>
+        <div class="restaurants-grid" id="restaurantsGrid">
+            <!-- Restoranlar JS ile buraya eklenecek -->
+        </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

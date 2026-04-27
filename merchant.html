@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Food - Restoran Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="merchant.css">
+</head>
+<body>
+    <div class="merchant-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-icon">🏪</div>
+                <h2>Dükkanım</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('ordersSection', this)">
+                    <span class="icon">🔔</span> Canlı Siparişler
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('menuSection', this)">
+                    <span class="icon">🍔</span> Menü Yönetimi
+                </a>
+                <a href="#" class="nav-item" onclick="alert('Kazanç Raporu modülü yakında aktif olacak!')">
+                    <span class="icon">📈</span> Kazanç Raporu
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('settingsSection', this)">
+                    <span class="icon">⚙️</span> Restoran Ayarları
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">K</div>
+                    <div class="details">
+                        <span class="name" id="sidebarMerchantName">Yükleniyor...</span>
+                        <span class="role">Restoran Sahibi</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Çıkış Yap</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- SİPARİŞLER BÖLÜMÜ -->
+            <div id="ordersSection" class="content-section">
+                <header class="topbar">
+                    <h1>Canlı Sipariş Ekranı</h1>
+                    <div class="shop-status active">
+                        <span class="dot"></span> Dükkan Açık (Sipariş Alınıyor)
+                    </div>
+                </header>
+
+                <!-- Active Orders Grid -->
+                <div class="orders-board">
+                    <!-- Yeni Sipariş Kartı -->
+                    <div class="order-card glass-panel new-order">
+                        <div class="order-header">
+                            <span class="order-id">#10245</span>
+                            <span class="time">Şimdi (1 dk. önce)</span>
+                        </div>
+                        <div class="order-body">
+                            <p class="customer-name"><strong>Müşteri:</strong> Ahmet Y.</p>
+                            <p class="address"><strong>Adres:</strong> Çankaya Mah. 123. Sokak No:4</p>
+                            <hr>
+                            <ul class="food-list">
+                                <li>2x Adana Kebap Dürüm</li>
+                                <li>1x Ayran (Büyük)</li>
+                                <li>1x Künefe</li>
+                            </ul>
+                            <p class="total-price">Toplam: <strong>₺420,00</strong></p>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-accept" onclick="acceptOrder(this)">Onayla (Hazırlanıyor)</button>
+                            <button class="btn-reject" onclick="rejectOrder(this)">İptal Et</button>
+                        </div>
+                    </div>
+
+                    <!-- Hazırlanan Sipariş Kartı -->
+                    <div class="order-card glass-panel prep-order">
+                        <div class="order-header">
+                            <span class="order-id">#10242</span>
+                            <span class="time">12 dk. önce</span>
+                        </div>
+                        <div class="order-body">
+                            <p class="customer-name"><strong>Müşteri:</strong> Ayşe K.</p>
+                            <p class="address"><strong>Adres:</strong> Kızılay Mah. Atatürk Bulvarı No:1</p>
+                            <hr>
+                            <ul class="food-list">
+                                <li>1x Urfa Kebap Porsiyon</li>
+                                <li>2x Şalgam Suyu</li>
+                            </ul>
+                            <p class="total-price">Toplam: <strong>₺280,00</strong></p>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-deliver" onclick="deliverOrder(this)">Kuryeye Teslim Et</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENÜ YÖNETİMİ BÖLÜMÜ -->
+            <div id="menuSection" class="content-section" style="display: none;">
+                <header class="topbar">
+                    <h1>Menü Yönetimi</h1>
+                </header>
+                <div class="menu-management glass-panel">
+                    <div class="menu-header">
+                        <h2>Ürün Listesi</h2>
+                        <button class="btn-add-food" onclick="addMenuItem()">+ Yeni Ürün Ekle</button>
+                    </div>
+                    <table class="ant-table">
+                        <thead>
+                            <tr>
+                                <th>Fotoğraf</th>
+                                <th>Ürün Adı</th>
+                                <th>Fiyat</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="merchantMenuBody">
+                            <!-- JS ile doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RESTORAN AYARLARI BÖLÜMÜ -->
+            <div id="settingsSection" class="content-section" style="display: none;">
+                <header class="topbar">
+                    <h1>Restoran Ayarları</h1>
+                </header>
+                <div class="glass-panel" style="padding: 20px; max-width: 600px;">
+                    <form id="merchantSettingsForm">
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom: 5px; color: var(--text-muted);">Restoran Adı</label>
+                            <input type="text" id="mName" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom: 5px; color: var(--text-muted);">Kategori</label>
+                            <input type="text" id="mCategory" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom: 5px; color: var(--text-muted);">Minimum Sipariş Tutarı (₺)</label>
+                            <input type="number" id="mMinOrder" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label style="display:block; margin-bottom: 5px; color: var(--text-muted);">Restoran Kapak Fotoğrafı (URL)</label>
+                            <input type="text" id="mImage" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white;" required>
+                        </div>
+                        <button type="button" class="btn-accept" style="width: 100%; font-size: 16px;" onclick="saveMerchantSettings()">Ayarları Kaydet</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="merchant.js"></script>
+</body>
+</html>

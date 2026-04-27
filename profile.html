@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Food - Profilim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 100px auto 40px auto;
+            padding: 30px;
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), #ff6b81);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .profile-form .form-group {
+            margin-bottom: 20px;
+        }
+        .profile-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .profile-form input, .profile-form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+        }
+        .btn-save {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn-save:hover {
+            background: #ff6b81;
+        }
+        .addresses {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .address-card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <span class="logo-icon">🍔</span>
+            <span class="logo-text">Antigravity Food</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" class="btn-login">Ana Sayfa</a>
+            <a href="cart.html" class="btn-login" id="cartNavBtn" style="background: #e67e22;">🛒 Sepet</a>
+            <a href="#" class="btn-register" style="background: #ff4757;" onclick="logout()">Çıkış Yap</a>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="avatarLetter">M</div>
+            <div>
+                <h1 id="profileTitle">Profilim</h1>
+                <p>Kişisel bilgilerinizi ve adreslerinizi buradan yönetebilirsiniz.</p>
+            </div>
+        </div>
+
+        <form class="profile-form" id="profileForm">
+            <div class="form-group">
+                <label>Ad Soyad</label>
+                <input type="text" id="pName" required>
+            </div>
+            <div class="form-group">
+                <label>E-Posta</label>
+                <input type="email" id="pEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Telefon</label>
+                <input type="tel" id="pPhone" placeholder="05XX XXX XX XX">
+            </div>
+            <button type="submit" class="btn-save">Bilgileri Güncelle</button>
+        </form>
+
+        <div class="addresses">
+            <h2>Kayıtlı Adreslerim</h2>
+            <div id="addressList"></div>
+            <button class="btn-save" style="background: #2ed573; margin-top: 20px;" onclick="addAddress()">+ Yeni Adres Ekle</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

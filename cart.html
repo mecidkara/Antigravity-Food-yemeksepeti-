@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Food - Sepetim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-page-container {
+            max-width: 900px;
+            margin: 100px auto 40px auto;
+            padding: 30px;
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+        }
+        .cart-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-info strong {
+            font-size: 1.1em;
+            display: block;
+        }
+        .cart-item-info small {
+            color: var(--text-muted);
+        }
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .qty-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .qty-btn:hover { background: rgba(255,255,255,0.2); }
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .cart-summary {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            text-align: right;
+        }
+        .btn-checkout-global {
+            background: #2ed573;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .btn-checkout-global:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <span class="logo-icon">🍔</span>
+            <span class="logo-text">Antigravity Food</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="btn-login">Ana Sayfa</a>
+            <a href="profile.html" class="btn-login">Profilim</a>
+        </div>
+    </header>
+
+    <div class="cart-page-container">
+        <div class="cart-header">
+            <h1>🛒 Sepetim</h1>
+            <p>Birden fazla restorandan eklediğiniz ürünler burada görünür.</p>
+        </div>
+
+        <div id="cartItemsContainer">
+            <!-- Sepet elemanları buraya gelecek -->
+        </div>
+
+        <div class="cart-summary">
+            <h3>Genel Toplam: <span id="cartTotalPrice">₺0.00</span></h3>
+            <button class="btn-checkout-global" id="checkoutBtn" onclick="checkoutGlobal()">Siparişi Tamamla</button>
+        </div>
+    </div>
+
+    <!-- Ödeme Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-modal-content">
+            <h2 id="paymentTitle">Ödeme İşleniyor...</h2>
+            <div class="loader" id="paymentLoader" style="margin: 20px auto; border-top-color: var(--primary-color);"></div>
+            <p id="paymentText">Lütfen bekleyiniz, banka ile iletişim kuruluyor.</p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

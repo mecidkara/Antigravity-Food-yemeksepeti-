@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yemeksepeti Klon - Kayıt Ol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="glass-panel">
+            <div class="logo-area">
+                <div class="logo-icon">🍔</div>
+                <h1>Antigravity Food</h1>
+            </div>
+            <h2>Hesap Oluştur</h2>
+            <p class="subtitle">Lezzet dünyasına adım atmak için kayıt ol.</p>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" name="name" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" required placeholder="ornek@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" name="password" required placeholder="Şifrenizi belirleyin">
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Hesap Türü</label>
+                    <select id="role" name="role" required>
+                        <option value="ROLE_USER">Müşteri</option>
+                        <option value="ROLE_SHOP">Restoran Sahibi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Teslimat Adresi</label>
+                    <textarea id="address" name="address" rows="3" required placeholder="Açık adresinizi giriniz..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Kayıt Ol</span>
+                    <div class="loader" id="loader"></div>
+                </button>
+            </form>
+            <div class="login-link">
+                Zaten hesabın var mı? <a href="login.html">Giriş Yap</a>
+            </div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

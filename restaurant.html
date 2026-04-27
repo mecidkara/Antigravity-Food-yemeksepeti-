@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Food - Sipariş Ver</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="restaurant.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🍔</span>
+            <span class="logo-text"><a href="index.html" style="text-decoration:none; color:inherit;">Antigravity Food</a></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" class="btn-login">Ana Sayfa</a>
+            <a href="login.html" class="btn-login">Giriş Yap / Admin</a>
+        </div>
+    </header>
+
+    <main class="restaurant-page">
+        <!-- Sol Taraf: Menü -->
+        <div class="menu-section">
+            <div class="restaurant-header glass-panel">
+                <div class="r-icon" id="rIcon">🍽️</div>
+                <div class="r-details">
+                    <h1 id="rName">Restoran Yükleniyor...</h1>
+                    <p id="rCategory">Kategori</p>
+                    <div class="r-meta">
+                        <span class="rating" id="rRating">⭐ 0.0</span>
+                        <span>• Min: <span id="rMin">₺0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="menu-title">Popüler Menüler</h2>
+            <div class="menu-items" id="menuItems">
+                <!-- Ürünler buraya eklenecek -->
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Sepet -->
+        <div class="cart-section">
+            <div class="cart-panel glass-panel">
+                <h2>Sepetim</h2>
+                <div class="cart-items" id="cartItems">
+                    <p class="empty-cart">Sepetiniz şu an boş.</p>
+                </div>
+                
+                <!-- Eklenen Detaylar: Adres ve Ödeme Yöntemi -->
+                <div id="checkoutDetails" style="display: none; margin-top: 20px;">
+                    <hr style="border-color: var(--border-color); margin-bottom: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 14px; color: var(--text-muted); display: block; margin-bottom: 8px;">📍 Teslimat Adresi:</label>
+                        <select id="deliveryAddress" style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--border-color); outline: none;">
+                            <option value="ev" style="background: #1e1e1e;">Ev: Çankaya Mah. 123. Sk. No:4</option>
+                            <option value="is" style="background: #1e1e1e;">İş: Kızılay Mah. Atatürk Blv. No:1</option>
+                            <option value="yeni" style="background: #1e1e1e;">+ Yeni Adres Ekle</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 14px; color: var(--text-muted); display: block; margin-bottom: 8px;">💳 Ödeme Yöntemi:</label>
+                        <select id="paymentMethod" style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--border-color); outline: none;">
+                            <option value="cc_online" style="background: #1e1e1e;">Online Kredi/Banka Kartı</option>
+                            <option value="cash" style="background: #1e1e1e;">Kapıda Nakit Ödeme</option>
+                            <option value="cc_door" style="background: #1e1e1e;">Kapıda Kredi Kartı</option>
+                            <option value="sodexo" style="background: #1e1e1e;">Yemek Kartı (Sodexo/Multinet)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr style="border-color: var(--border-color); margin: 20px 0;">
+                <div class="cart-total">
+                    <span>Toplam:</span>
+                    <span id="totalPrice">₺0.00</span>
+                </div>
+                <button class="btn-checkout" id="btnCheckout" onclick="checkout()" disabled>Siparişi Tamamla</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ödeme Modalı (Ödendi -> Hazırlanıyor Simülasyonu) -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="payment-box glass-panel">
+            <h2 id="paymentTitle">Ödeme İşleniyor...</h2>
+            <div class="loader" id="paymentLoader" style="margin: 20px auto; border-color: rgba(255,71,87,0.3); border-top-color: var(--primary); width: 40px; height: 40px; display:block;"></div>
+            <p id="paymentText">Lütfen bekleyin, banka ile iletişim kuruluyor.</p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="restaurant.js"></script>
+</body>
+</html>
